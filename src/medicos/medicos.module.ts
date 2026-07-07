@@ -3,7 +3,7 @@ import { MedicosService } from './medicos.service';
 import { MedicosController } from './medicos.controller';
 
 @Module({
+  controllers: [MedicosController],
   providers: [MedicosService],
-  controllers: [MedicosController]
 })
 export class MedicosModule {}

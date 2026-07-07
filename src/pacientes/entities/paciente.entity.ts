@@ -1,8 +1,8 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { Cita } from '../citas/cita.entity';
+import { Cita } from '../../citas/entities/cita.entity';
 
-@Entity('medicos')
-export class Medico {
+@Entity('pacientes')
+export class Paciente {
   
   @PrimaryGeneratedColumn()
   id: number;
@@ -13,12 +13,15 @@ export class Medico {
   @Column({ length: 50 })
   apellido: string;
 
-  @Column({ length: 50 })
-  especialidad: string;
-
   @Column({ unique: true, length: 20 })
-  tarjetaProfesional: string;
+  cedula: string;
 
-  @OneToMany(() => Cita, (cita) => cita.medico)
+  @Column()
+  edad: number;
+
+  @Column({ length: 100, nullable: true })
+  enfermedad: string;
+
+  @OneToMany(() => Cita, (cita) => cita.paciente)
   citas: Cita[];
 }
