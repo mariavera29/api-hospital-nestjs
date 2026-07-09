@@ -1,26 +1,33 @@
 import { Injectable } from '@nestjs/common';
-import { CreateCitaDto } from './dto/create-cita.dto';
-import { UpdateCitaDto } from './dto/update-cita.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Cita } from './entities/cita.entity';
 
 @Injectable()
 export class CitasService {
-  create(createCitaDto: CreateCitaDto) {
-    return 'This action adds a new cita';
+  constructor(
+    @InjectRepository(Cita)
+    private citaRepository: Repository<Cita>,
+  ) {}
+
+  // Guardar una cita
+  create(data: any) {
+    return this.citaRepository.save(data);
   }
 
+  // Traer todas las citas
   findAll() {
-    return `This action returns all citas`;
+    return this.citaRepository.find();
   }
 
+  // Buscar una cita por ID
   findOne(id: number) {
-    return `This action returns a #${id} cita`;
+    return this.citaRepository.findOneBy({ id });
   }
 
-  update(id: number, updateCitaDto: UpdateCitaDto) {
-    return `This action updates a #${id} cita`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} cita`;
+  // Borrar una cita
+  async remove(id: number) {
+    await this.citaRepository.delete(id);
+    return { message: 'Cita eliminada' };
   }
 }

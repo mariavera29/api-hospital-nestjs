@@ -1,26 +1,33 @@
 import { Injectable } from '@nestjs/common';
-import { CreatePacienteDto } from './dto/create-paciente.dto';
-import { UpdatePacienteDto } from './dto/update-paciente.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Paciente } from './entities/paciente.entity';
 
 @Injectable()
 export class PacientesService {
-  create(createPacienteDto: CreatePacienteDto) {
-    return 'This action adds a new paciente';
+  constructor(
+    @InjectRepository(Paciente)
+    private pacienteRepository: Repository<Paciente>,
+  ) {}
+
+  // Guardar un paciente
+  create(data: any) {
+    return this.pacienteRepository.save(data);
   }
 
+  // Traer todos los pacientes
   findAll() {
-    return `This action returns all pacientes`;
+    return this.pacienteRepository.find();
   }
 
+  // Buscar un paciente por su ID
   findOne(id: number) {
-    return `This action returns a #${id} paciente`;
+    return this.pacienteRepository.findOneBy({ id });
   }
 
-  update(id: number, updatePacienteDto: UpdatePacienteDto) {
-    return `This action updates a #${id} paciente`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} paciente`;
+  // Borrar un paciente
+  async remove(id: number) {
+    await this.pacienteRepository.delete(id);
+    return { message: 'Paciente eliminado' };
   }
 }
