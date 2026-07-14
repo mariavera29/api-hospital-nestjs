@@ -1,7 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Especialidad } from './entities/especialidad.entity';
+import { CreateEspecialidadDto } from './dto/create-especialidad.dto';
+import { UpdateEspecialidadDto } from './dto/update-especialidad.dto';
 
 @Injectable()
 export class EspecialidadesService {
@@ -10,23 +12,30 @@ export class EspecialidadesService {
     private especialidadRepository: Repository<Especialidad>,
   ) {}
 
-  // Guardar una especialidad 
-  create(data: any) {
+  create(data: CreateEspecialidadDto) {
     return this.especialidadRepository.save(data);
   }
 
-  // Traer todas las especialidades
   findAll() {
     return this.especialidadRepository.find();
   }
 
-  // Buscar una especialidad por su ID
-  findOne(id: number) {
-    return this.especialidadRepository.findOneBy({ id });
+  async findOne(id: number) {
+    const especialidad = await this.especialidadRepository.findOneBy({ id });
+    if (!especialidad) {
+      throw new NotFoundException('Especialidad con id ' + id + ' no encontrada');
+    }
+    return especialidad;
   }
 
-  // Borrar una especialidad
+  async update(id: number, data: UpdateEspecialidadDto) {
+    await this.findOne(id);
+    await this.especialidadRepository.update(id, data);
+    return this.findOne(id);
+  }
+
   async remove(id: number) {
+    await this.findOne(id);
     await this.especialidadRepository.delete(id);
     return { message: 'Especialidad eliminada' };
   }

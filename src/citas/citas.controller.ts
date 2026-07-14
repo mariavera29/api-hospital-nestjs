@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
 import { CitasService } from './citas.service';
 import { CreateCitaDto } from './dto/create-cita.dto';
 import { UpdateCitaDto } from './dto/update-cita.dto';
@@ -13,7 +13,12 @@ export class CitasController {
   }
 
   @Get()
-  findAll() {
+  findAll(@Query('pacienteId') pacienteId?: string) {
+    // Si viene ?pacienteId=5 en la URL, filtra por ese paciente.
+    // Si no viene nada, devuelve todas las citas.
+    if (pacienteId) {
+      return this.citasService.findByPaciente(+pacienteId);
+    }
     return this.citasService.findAll();
   }
 
