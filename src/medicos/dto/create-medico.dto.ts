@@ -23,7 +23,7 @@ export class CreateMedicoDto {
   @IsInt()
   aniosExperiencia: number;
 
-  // El frontend solo manda el número del ID de especialidad, no el objeto completo
+  // El frontend solo manda el número del ID de especialidad
   @IsNumber()
   especialidadId: number;
 }

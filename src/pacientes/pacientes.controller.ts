@@ -13,7 +13,7 @@ export class PacientesController {
     return this.pacientesService.create(createPacienteDto);
   }
 
-  // 2. LEER TODOS: Devuelve la lista de pacientes para llenar tu tabla HTML
+  // 2. LEER TODOS: Devuelve la lista de pacientes para llenar el html
   @Get()
   findAll() {
     return this.pacientesService.findAll();
@@ -28,7 +28,7 @@ export class PacientesController {
   // 4. ACTUALIZAR: Modifica los datos de un paciente usando su ID
   @Patch(':id')
   update(@Param('id') id: string, @Body() updatePacienteDto: UpdatePacienteDto) {
-    // El signo '+' convierte el texto '5' en el número 5. ¡Esto es vital!
+  
     return this.pacientesService.update(+id, updatePacienteDto);
   }
 

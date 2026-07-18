@@ -8,8 +8,7 @@ export class Cita {
   @PrimaryGeneratedColumn()
   id: number;
 
-  // El código visible para el usuario, distinto del id interno.
-  // Se genera en el service.ts antes de guardar (ej: "CITA-0001").
+  // El código visible para el usuario, distinto del id 
   @Column({ unique: true, length: 20 })
   codigoCita: string;
 
@@ -22,9 +21,6 @@ export class Cita {
   @Column({ length: 20, default: 'Pendiente' })
   estado: string;
 
-  // Estos tres se llenan vacíos al crear la cita,
-  // y se actualizan después con un PATCH cuando el médico
-  // atiende al paciente.
   @Column({ length: 255, nullable: true })
   diagnostico: string;
 

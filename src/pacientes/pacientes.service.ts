@@ -23,10 +23,7 @@ export class PacientesService {
 
   async findOne(id: number) {
     const paciente = await this.pacienteRepository.findOneBy({ id });
-    // Antes esto devolvía "null" en silencio si no existía.
-    // Ahora avisa con un error 404 claro, más fácil de depurar
-    // y más correcto para un examen (un ID que no existe no es
-    // lo mismo que un paciente "vacío").
+
     if (!paciente) {
       throw new NotFoundException(`Paciente con id ${id} no encontrado`);
     }

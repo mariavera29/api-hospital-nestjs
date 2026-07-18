@@ -13,8 +13,7 @@ export class MedicosService {
   ) {}
 
   async create(data: CreateMedicoDto) {
-    // Paso clave de la relación: TypeORM no acepta un número suelto
-    // para "especialidad", necesita un objeto { id: numero }.
+  
     const nuevoMedico = new Medico();
     nuevoMedico.numeroDocumento = data.numeroDocumento;
     nuevoMedico.nombres = data.nombres;
@@ -28,8 +27,7 @@ export class MedicosService {
   }
 
   async findAll() {
-    // TypeORM 1.0: "relations" ahora es un objeto, no un array.
-    // Sigue haciendo lo mismo: traer también los datos de especialidad.
+
     return await this.medicoRepository.find({
       relations: { especialidad: true },
     });
@@ -48,7 +46,7 @@ export class MedicosService {
   }
 
   async update(id: number, data: UpdateMedicoDto) {
-    await this.findOne(id); // solo para confirmar que existe
+    await this.findOne(id); 
 
     const cambios: any = {
       numeroDocumento: data.numeroDocumento,

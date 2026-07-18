@@ -13,9 +13,7 @@ export class CitasService {
   ) {}
 
   async create(data: CreateCitaDto) {
-    // Restricción de la especificación: un paciente no puede
-    // tener dos citas a la misma hora. Buscamos si ya existe
-    // una cita de ese paciente con esa fecha/hora exacta.
+
     const citaExistente = await this.citaRepository.findOne({
       where: {
         fechaHora: new Date(data.fechaHora),
@@ -35,10 +33,6 @@ export class CitasService {
     nuevaCita.motivo = data.motivo;
     nuevaCita.paciente = { id: data.pacienteId } as any;
     nuevaCita.medico = { id: data.medicoId } as any;
-
-    // Generamos un código simple basado en el id que va a tener,
-    // usando la fecha actual + un número aleatorio para que no se repita
-    // mientras Nest arranca. Es una solución sencilla, no infalible.
     nuevaCita.codigoCita = 'CITA-' + Date.now();
 
     return await this.citaRepository.save(nuevaCita);

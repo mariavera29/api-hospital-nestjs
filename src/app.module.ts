@@ -12,14 +12,14 @@ import { Especialidad } from './especialidades/entities/especialidad.entity';
 
 @Module({
   imports: [
-    // Configuración de la conexión a MySQL
+    // Configuración de la conexión a MySQLWorkbench :p
     TypeOrmModule.forRoot({
       type: 'mysql',
       host: 'localhost',
       port: 3306,
       username: 'root',       //usuario de MySQL
-      password: 'root',           //contraseña de MySQL (si no tienes, déjalo vacío '')
-      database: 'hospital_db', // base de datos en MySQL creada previamente en Workbench o phpMyAdmin
+      password: 'root',           //contraseña de MySQL 
+      database: 'hospital_db', // base de datos en MySQL 
       entities: [Paciente, Medico, Cita, Especialidad], // Las 4 entidades registradas
       synchronize: true,      // Auto-crea las tablas en MySQL al levantar el servidor
     }),

@@ -14,8 +14,7 @@ export class CitasController {
 
   @Get()
   findAll(@Query('pacienteId') pacienteId?: string) {
-    // Si viene ?pacienteId=5 en la URL, filtra por ese paciente.
-    // Si no viene nada, devuelve todas las citas.
+
     if (pacienteId) {
       return this.citasService.findByPaciente(+pacienteId);
     }
